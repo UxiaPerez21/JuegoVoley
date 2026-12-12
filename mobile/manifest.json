@@ -1,0 +1,10 @@
+{
+  "name": "Ramen Volley",
+  "short_name": "RamenVolley",
+  "description": "Mini vóley pixel art 128x64 para móvil, bots y partidas online por código.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#14161e",
+  "theme_color": "#14161e"
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#14161e" />
+  <title>Ramen Volley — Móvil &amp; Online</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <span class="brand-name">RAMEN VOLLEY</span>
+        <span class="gift-tag" id="giftTag">AMIGO INVISIBLE</span>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="chip-btn is-active" id="btnBot">VS BOT</button>
+        <button type="button" class="chip-btn" id="btnOnline">ONLINE</button>
+        <button type="button" class="chip-btn" id="btnLocal2P" title="2 jugadores en teclado">2P PC</button>
+        <button type="button" class="chip-btn" id="btnPalette" title="Cambiar pantalla">LCD</button>
+        <button type="button" class="chip-btn" id="btnMute" title="Sonido">SFX</button>
+      </div>
+    </header>
+
+    <main class="play-area">
+      <!-- Zona izquierda: Joystick estilo Brawl Stars -->
+      <section class="touch-zone left-zone" aria-label="Joystick de movimiento">
+        <div class="joystick-pad" id="joystickPad">
+          <div class="joystick-ring">
+            <span class="joy-arrow joy-left">◀</span>
+            <span class="joy-arrow joy-right">▶</span>
+            <div class="joystick-knob" id="joystickKnob"></div>
+          </div>
+          <span class="zone-label">MOVER</span>
+        </div>
+      </section>
+
+      <!-- Pantalla central 128x64 pixel-perfect -->
+      <section class="screen-section">
+        <div class="screen-bezel">
+          <div class="screen-meta">
+            <span id="statusBadge">MODO: VS BOT</span>
+            <span id="netBadge" class="net-badge hidden">DESCONECTADO</span>
+          </div>
+          <div class="canvas-wrap" id="canvasWrap">
+            <canvas id="gameCanvas" width="128" height="64"></canvas>
+          </div>
+        </div>
+        <div class="screen-quick-actions">
+          <button type="button" class="action-pill" id="btnStart">EMPEZAR / REINICIAR</button>
+        </div>
+      </section>
+
+      <!-- Zona derecha: Botón de salto estilo Brawl Stars -->
+      <section class="touch-zone right-zone" aria-label="Botón de salto">
+        <div class="jump-pad">
+          <button type="button" class="jump-btn" id="btnJump" aria-label="Saltar">
+            <span class="jump-icon">▲</span>
+            <span class="jump-text">SALTAR</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal Online por Código -->
+  <div class="modal-backdrop hidden" id="onlineModal" role="dialog" aria-modal="true" aria-labelledby="onlineTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="onlineTitle">JUGAR ONLINE (1 vs 1)</h2>
+        <button type="button" class="close-btn" id="btnCloseModal" aria-label="Cerrar">✕</button>
+      </div>
+
+      <p class="modal-desc">
+        Crea una sala y pasa el código de 4 letras a tu amigo, o escribe el suyo para unirte.
+      </p>
+
+      <div class="online-box">
+        <button type="button" class="primary-btn" id="btnCreateRoom">CREAR SALA NUEVA</button>
+        <div class="room-code-display hidden" id="roomCodeBox">
+          <span class="code-label">TU CÓDIGO:</span>
+          <strong class="code-value" id="roomCodeText">----</strong>
+          <button type="button" class="copy-btn" id="btnCopyCode">COPIAR</button>
+        </div>
+      </div>
+
+      <div class="divider"><span>O ÚNETE A UNA SALA</span></div>
+
+      <div class="join-row">
+        <input
+          type="text"
+          id="joinCodeInput"
+          maxlength="6"
+          placeholder="EJ: K7M4"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+        />
+        <button type="button" class="primary-btn secondary" id="btnJoinRoom">CONECTAR</button>
+      </div>
+
+      <div class="online-status" id="onlineStatus">Listo para conectar.</div>
+
+      <div class="modal-footer-actions">
+        <button type="button" class="ghost-btn hidden" id="btnDisconnect">DESCONECTAR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PeerJS para salas P2P por código sin servidor propio -->
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

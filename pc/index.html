@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramen Volley — Mini Consola</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page">
+    <div class="console-shell" role="application" aria-label="Mini consola Ramen Volley">
+      <div class="console-top">
+        <div class="speaker-holes" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="brand-badge">
+          <span class="brand-title">RAMEN·BOY</span>
+          <span class="brand-sub" id="giftBadge">AMIGO INVISIBLE</span>
+        </div>
+        <div class="power-led" title="Encendido">
+          <span class="led-dot"></span>
+          <span class="led-label">ON</span>
+        </div>
+      </div>
+
+      <div class="screen-bezel">
+        <div class="screen-header">
+          <span>MINI VOLEY 128×64</span>
+          <span id="paletteLabel">LCD CLÁSICO</span>
+        </div>
+        <div class="canvas-frame">
+          <canvas id="gameCanvas" width="128" height="64"></canvas>
+        </div>
+      </div>
+
+      <div class="controls-deck">
+        <div class="player-pad">
+          <div class="pad-label">P1 (W A D)</div>
+          <div class="btn-cluster">
+            <button type="button" class="hw-btn" data-key="KeyA" aria-label="P1 Izquierda">◀</button>
+            <button type="button" class="hw-btn hw-btn-jump" data-key="KeyW" aria-label="P1 Saltar">▲</button>
+            <button type="button" class="hw-btn" data-key="KeyD" aria-label="P1 Derecha">▶</button>
+          </div>
+        </div>
+
+        <div class="center-pills">
+          <button type="button" class="pill-btn" id="btnStart" title="Iniciar / Reiniciar (Enter)">START</button>
+          <button type="button" class="pill-btn" id="btnMode" title="Cambiar 2P / vs CPU (Tab)">2P / BOT</button>
+          <button type="button" class="pill-btn" id="btnPalette" title="Cambiar pantalla (C)">PANTALLA</button>
+          <button type="button" class="pill-btn" id="btnMute" title="Sonido On/Off (M)">SONIDO</button>
+        </div>
+
+        <div class="player-pad">
+          <div class="pad-label">P2 (◀ ▲ ▶)</div>
+          <div class="btn-cluster">
+            <button type="button" class="hw-btn" data-key="ArrowLeft" aria-label="P2 Izquierda">◀</button>
+            <button type="button" class="hw-btn hw-btn-jump" data-key="ArrowUp" aria-label="P2 Saltar">▲</button>
+            <button type="button" class="hw-btn" data-key="ArrowRight" aria-label="P2 Derecha">▶</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="console-footer">
+        <span class="hint-text">Controles PC: <strong>P1</strong> [A][W][D] · <strong>P2</strong> [◀][▲][▶] · <strong>Enter</strong> Iniciar · <strong>C</strong> Pantalla · <strong>M</strong> Sonido</span>
+      </div>
+    </div>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
